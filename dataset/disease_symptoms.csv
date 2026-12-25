@@ -1,0 +1,16 @@
+fever,cough,sneezing,headache,runny_nose,itchy_eyes,topic
+1,1,0,0,0,0,respiratory_information
+1,0,0,1,0,0,general_health_information
+0,0,1,0,1,1,allergy_information
+0,0,0,1,0,0,general_health_information
+0,1,0,0,1,0,respiratory_information
+0,0,1,0,1,0,allergy_information
+1,1,0,1,0,0,respiratory_information
+0,0,0,1,0,0,general_health_information
+0,0,1,0,0,1,allergy_information
+1,0,0,0,1,0,respiratory_information
+0,1,0,1,0,0,respiratory_information
+0,0,1,1,0,1,allergy_information
+1,0,0,1,0,0,general_health_information
+0,1,0,0,1,0,respiratory_information
+0,0,1,0,1,1,allergy_information

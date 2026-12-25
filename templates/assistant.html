@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Assistant | AI Health System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        <span>Health<span class="logo-highlight">Care AI</span></span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('assessment') }}">Assessment</a>
+        <a href="{{ url_for('home') }}#health-info">Health Information</a>
+        <a href="{{ url_for('assistant') }}" class="active">Assistant</a>
+    </nav>
+
+    <a href="{{ url_for('assessment') }}" class="nav-button">
+        Get Started
+    </a>
+
+</header>
+
+
+<!-- Main Assistant Section -->
+<main class="assistant-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            HEALTH INFORMATION SUPPORT
+        </span>
+
+        <h1>
+            Health <span class="highlight">Assistant</span>
+        </h1>
+
+        <p>
+            Ask general health-related questions and explore
+            educational information.
+        </p>
+
+    </div>
+
+
+    <!-- Assistant Card -->
+    <div class="assistant-card">
+
+
+        <!-- Assistant Header -->
+        <div class="assistant-header">
+
+            <div class="assistant-avatar">
+                ✚
+            </div>
+
+            <div>
+                <h2>Health Information Assistant</h2>
+                <p>Educational information support</p>
+            </div>
+
+            <span class="online-status">
+                Available
+            </span>
+
+        </div>
+
+
+        <!-- Welcome Message -->
+        <div class="assistant-welcome">
+
+            <h3>How can I help you?</h3>
+
+            <p>
+                Explore general health topics, common health terms,
+                nutrition, sleep, hydration, physical activity,
+                and other wellness concepts.
+            </p>
+
+        </div>
+
+
+        <!-- Question Form -->
+        <form action="{{ url_for('assistant') }}"
+              method="POST"
+              class="assistant-form">
+
+            <label for="question">
+                Enter your question
+            </label>
+
+            <textarea
+                id="question"
+                name="question"
+                rows="4"
+                maxlength="1000"
+                placeholder="Example: What is the importance of drinking water?"
+                required>{{ question or '' }}</textarea>
+
+            <p id="character-counter">
+                0/1000 characters
+            </p>
+
+            <button type="submit" class="primary-button">
+                Get Information →
+            </button>
+
+        </form>
+
+
+        <!-- Educational Response -->
+        {% if response %}
+
+        <section class="assistant-response"
+                 aria-live="polite"
+                 aria-label="Educational response">
+
+            <div class="response-heading">
+
+                <span>✦</span>
+
+                <h3>Educational Response</h3>
+
+            </div>
+
+            <div class="response-content">
+
+                <p class="response-text">{{ response }}</p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- Medical Disclaimer -->
+        <div class="disclaimer-card">
+
+            <strong>Important Notice</strong>
+
+            <p>
+                This assistant provides general educational information.
+                It does not diagnose medical conditions, recommend
+                treatment, or replace advice from a qualified healthcare
+                professional. It may not recognize every urgent medical
+                concern. For urgent concerns, seek immediate medical help.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    <p>
+        © 2026 AI-Powered Health Assessment & Information System.
+        Educational use only.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

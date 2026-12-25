@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Assessment Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span>AI Health System</span>
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('assessment') }}">Assessment</a>
+
+            <a href="{{ url_for('assistant') }}">Health Assistant</a>
+
+        </nav>
+
+        <a href="{{ url_for('assessment') }}"
+           class="nav-button">
+            New Assessment
+        </a>
+
+    </header>
+
+
+    <!-- RESULT SECTION -->
+
+    <main class="result-section">
+
+        <div class="result-container">
+
+            {% if emergency %}
+
+                <!-- EMERGENCY WARNING -->
+
+                <div class="emergency-card">
+
+                    <div class="emergency-icon">⚠</div>
+
+                    <h1>Urgent Medical Attention May Be Needed</h1>
+
+                    <p>
+                        {{ emergency_message }}
+                    </p>
+
+                    <div class="emergency-action">
+
+                        <p>
+                            Do not rely on this application to
+                            assess an emergency.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <!-- RESULT HEADER -->
+
+                <div class="result-header">
+
+                    <span class="section-tag">
+                        ASSESSMENT SUMMARY
+                    </span>
+
+                    <h1>Your Health Information Summary</h1>
+
+                    <p>
+                        Your submitted information has been
+                        processed successfully.
+                    </p>
+
+                </div>
+
+
+                <!-- MODEL RESULT -->
+
+                <div class="result-card">
+
+                    <h2>Educational Topic Classification</h2>
+
+                    {% if model_result %}
+
+                        <div class="prediction-box">
+
+                            <span class="prediction-label">
+                                Identified Information Category
+                            </span>
+
+                            <h3>
+                                {{ model_result.replace("_", " ").title() }}
+                            </h3>
+
+                        </div>
+
+                        <p class="result-note">
+                            This is an educational category produced
+                            by a demonstration machine-learning model.
+                            It is not a disease prediction.
+                        </p>
+
+                    {% else %}
+
+                        <div class="notice-box">
+
+                            <p>
+                                The educational classification model
+                                is not currently available.
+                            </p>
+
+                            <p>
+                                Your submitted information has still
+                                been recorded for this report.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ASSESSMENT DETAILS -->
+
+                <div class="result-card">
+
+                    <h2>Submitted Assessment Details</h2>
+
+                    <div class="details-table">
+
+                        {% for key, value in assessment_data.items() %}
+
+                            <div class="detail-row">
+
+                                <span class="detail-label">
+                                    {{ key }}
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ value }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- REPORT DOWNLOAD -->
+
+                <div class="result-card">
+
+                    <h2>Download Your Report</h2>
+
+                    <p>
+                        Download a summary of the information
+                        submitted during your assessment.
+                    </p>
+
+                    <div class="download-buttons">
+
+                        <a href="{{ url_for('download_pdf') }}"
+                           class="primary-button">
+                            📄 Download PDF
+                        </a>
+
+                        <a href="{{ url_for('download_txt') }}"
+                           class="secondary-button">
+                            📝 Download TXT
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="disclaimer-card">
+
+                <h3>Medical Disclaimer</h3>
+
+                <p>
+                    {{ disclaimer }}
+                </p>
+
+                <p>
+                    For urgent or worsening health concerns,
+                    seek appropriate medical care.
+                </p>
+
+            </div>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="result-navigation">
+
+                <a href="{{ url_for('home') }}"
+                   class="secondary-button">
+                    ← Back to Home
+                </a>
+
+                <a href="{{ url_for('assessment') }}"
+                   class="primary-button">
+                    New Assessment →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>✚ AI Health System</h3>
+
+            <p>
+                AI-Powered Health Assessment & Information System
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AI Health System.
+            </p>
+
+            <p>
+                Educational information only.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

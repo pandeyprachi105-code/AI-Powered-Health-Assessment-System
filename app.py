@@ -38,10 +38,7 @@ MODEL_FILE = ROOT / "model" / "disease_model.pkl"
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get(
-    "FLASK_SECRET_KEY",
-    "local-development-only-change-before-deployment"
-)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
 
